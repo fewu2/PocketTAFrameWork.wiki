@@ -21,30 +21,46 @@ Pocket TA Framework 由三部分组成，即Common模块，Lib模块和Modules�
 3.2.1.2系统初始化系统初始化程序GlobalVars主要负责初始化全局变量，同时指定快捷键支持脚本运行期的暂停(Pause)，继续(Pauseagain)，终止(ESC)和一键(PrintScreen)生成截屏文件等功能。
 
 3.2.1.3脚本模板引用文件脚本模板引用文件(scriptheader, scriptfooter)把系统运行必要的文件和初始化过程封装起来，方便测试人员编写TA 脚本。下面是脚本文件模板
+<code>
+include ../../common/scriptheader.ahk <br />
+;----------------------------------Main Process---------------------------------- <br />
+Gosub:<br />
+DataPreparationGosub
+RunCasesExitApp
 
-include ../../common/scriptheader.ahk;
-;----------------------------------Main Process---------------------------------- 
-Gosub, DataPreparationGosub, RunCasesExitApp
 ;----------------------------------Load User Defined Veriables-------------------- 
-DataPreparation: appini := GetIniFile("demo.ini") ;模块用户自定义变量 
+
+DataPreparation: 
+
+appini := GetIniFile("demo.ini") ;模块用户自定义变量 
+
 appobj := getKVObjFromIni(appini)
+
 return
+
 ;----------------------------------Detail Cases----------------------------------- 
+
 ;Case name注册到所在模块的common目录下配置文件中当前定义Case Level下面 
+
 Case1: 
+
 ; TODO 
+
 return
 
 Case2: 
+
 ; TODO 
+
 return
 
 CaseN: 
+
 ; TODO 
-return
 
+return<br/>
 include ../../common/scriptfooter.ahk
-
+`
 3.2.2Lib 模块Lib模块主要含有两部分 
 1. AHK标准库 
 2.自己扩展的TA的关键字和一些常用方法。引入的部分AHK标准库是为了更方便地开发适合项目需求的功能。Scriptlib.ahk是自己开发的API集， 
