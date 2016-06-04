@@ -23,15 +23,20 @@ CSP如何检测内联Javascript是否合法?
 首先根据CSP 规则增加nonce定义，修改所有含有内联JS  JSP页面, 其次消除所有HTML JS事件 , 最后修改所有空链接实现。
 如下写法是不合法的
 1.	无nonce申明
+```javascript
 <script type="text/javascript">
 …..
 </script>
+```
 2.	HTML JS 事件
+```javascript
 <input onclick=”javascript: alert(‘test’)”>
+```
 3.	空链接实现
+```javascript
 <a  href=”javascript:;”> 
 <a href=”javascript:void(0)”>
-
+```
 
 Portal 实现CSP过程遇到的问题有哪些？
 主要问题
