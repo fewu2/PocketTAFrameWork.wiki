@@ -60,7 +60,7 @@ CaseN:
 
 return<br/>
 include ../../common/scriptfooter.ahk
-`
+</code>
 3.2.2Lib 模块Lib模块主要含有两部分 
 1. AHK标准库 
 2.自己扩展的TA的关键字和一些常用方法。引入的部分AHK标准库是为了更方便地开发适合项目需求的功能。Scriptlib.ahk是自己开发的API集， 
