@@ -42,7 +42,7 @@ Portal 实现CSP过程遇到的问题有哪些？
 主要问题
 1. 清理内联JS  
      根据规范要求，所有HTML事件通过JS 来绑定 ，而不要使用**HTML事件属性**，
-     空链接要改成**<a href=”#”>**形式，为了避免页面刷新还需要阻止默认事件行为的触发。
+     空链接要改成`<a href=”#”>`形式，为了避免页面刷新还需要阻止默认事件行为的触发。
 
 2.处理bypass CSP检测 
     Portal大部分页面加载通过ajax 方式jquery 的load方法实现，由于采用'unsafe-eval'规则，允许通过load执行HTML中javascript，
