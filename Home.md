@@ -22,8 +22,8 @@ Pocket TA Framework 由三部分组成，即Common模块，Lib模块和Modules�
 
 3.2.1.3脚本模板引用文件脚本模板引用文件(scriptheader, scriptfooter)把系统运行必要的文件和初始化过程封装起来，方便测试人员编写TA 脚本。下面是脚本文件模板
 <code>
-include ../../common/scriptheader.ahk <br />
-;----------------------------------Main Process---------------------------------- <br />
+include ../../common/scriptheader.ahk <p />
+;----------------------------------Main Process---------------------------------- <p />
 Gosub:<br />
 DataPreparationGosub
 RunCasesExitApp
