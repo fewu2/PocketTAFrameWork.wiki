@@ -19,7 +19,7 @@ CSP如何检测内联Javascript是否合法?
 根据CSP level2定义，在CSP规则里引入nonce，浏览器根据CSP规则进行检测，只有申明nonce并且值与Response Header里值相同才被视为合法。
 除此之外HTML里的JS事件都被认为非法。
 
-如何在CCA Portal消除内联JS?
+如何在Portal消除内联JS?
 首先根据CSP 规则增加nonce定义，修改所有含有内联JS  JSP页面, 其次消除所有HTML JS事件 , 最后修改所有空链接实现。
 如下写法是不合法的
 1.	无nonce申明
@@ -33,14 +33,14 @@ CSP如何检测内联Javascript是否合法?
 <a href=”javascript:void(0)”>
 
 
-CCA Portal 实现CSP过程遇到的问题有哪些？
+Portal 实现CSP过程遇到的问题有哪些？
 主要问题
 1. 清理内联JS  
-     根据规范要求，所有HTML事件通过JS 来绑定 ，而不要使用HTML事件属性，
-     空链接要改成<a href=”#”>形式，为了避免页面刷新还需要阻止默认事件行为的触发。
+     根据规范要求，所有HTML事件通过JS 来绑定 ，而不要使用**HTML事件属性**，
+     空链接要改成**<a href=”#”>**形式，为了避免页面刷新还需要阻止默认事件行为的触发。
 
 2.处理bypass CSP检测 
-     CCA Portal大部分页面加载通过ajax 方式jquery 的load方法实现，由于采用'unsafe-eval'规则，允许通过load执行HTML中javascript，
+    Portal大部分页面加载通过ajax 方式jquery 的load方法实现，由于采用'unsafe-eval'规则，允许通过load执行HTML中javascript，
 绕过目前CSP的检测，需要改写loadPage方法，详细细节参考https://blogs.dropbox.com/tech/2015/09/csp-the-unexpected-eval/
 
 测试Cases 
