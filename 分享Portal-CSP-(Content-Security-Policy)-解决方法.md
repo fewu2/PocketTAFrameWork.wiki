@@ -52,7 +52,8 @@ CCA Portal 实现CSP过程遇到的问题有哪些？
 3．	假如ajax加载页面被注入恶意脚本，程序能检测并阻止脚本执行
 ![ajax加载页面被注入恶意脚本]( https://i.imgsafe.org/301bbd9556.png)
 
-`/**
+```javascript
+       /**
 	 * CSP (Content Security Policy) requirement
 	 * Comment on illegal inline js code to block inline js
 	 * without or wrong nonce attribute execution
@@ -61,8 +62,9 @@ CCA Portal 实现CSP过程遇到的问题有哪些？
 	 * 
 	 * @param  {string} htmltxt [get it via ajax call(load)]
 	 * @return {DOM}         [comment illegal inline js code]
+         * @author Feng Wu 
 	 */
-	_handleCSPNonce: function(htmltxt) {
+	 function handleCSPNonce(htmltxt) {
 		var ut = this,
 			html = $(htmltxt), 
 			csp_script_nonce = html.find("#csp_nonce").val(), 
@@ -104,7 +106,8 @@ CCA Portal 实现CSP过程遇到的问题有哪些？
 		}
 
 		return html;
-	},`
+	}
+```
 总结:
 随着安全标准和规范地不断完善，浏览器安全性也在不断改进，需要我们能够了解并且使用到项目中，实现的过程中往往也需要改变我们的编程习惯，
 摸索的过程是痛苦的但痛苦过后就是方向和未来
