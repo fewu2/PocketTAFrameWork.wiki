@@ -62,7 +62,7 @@ Portal 实现CSP过程遇到的问题有哪些？
 ![ajax加载页面被注入恶意脚本]( https://i.imgsafe.org/301bbd9556.png)
 
 ```javascript
-       /**
+/**
 	 * CSP (Content Security Policy) requirement
 	 * Comment on illegal inline js code to block inline js
 	 * without or wrong nonce attribute execution
