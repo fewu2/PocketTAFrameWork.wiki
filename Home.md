@@ -144,11 +144,11 @@ include ../../common/scriptfooter.ahk
 Selenium具有系统和语言的优势，但限制在于元素定位方式依赖于HTML结构和标签属性，所以它更适合作为产品成型后自动化测试平台。Pocket TA framework可以调用Windows API，更胜任Windows平台下程序的自动化测试，它的元素定位方式不依赖于HTML结构，当然Pocket TA framework也有自身的局限性1. 支持平台有限仅适合Windows；2. 由于采用图像和相对坐标定位方式，往往受某些因素影响，例如屏幕分辨率大小不同会导致可视化区域大小的变化，当前可视化区域以外元素无法定位；图像匹配技术采用像素点颜色比较(pixel-by-pixel)，插值像素会影响匹配结果，比如图像的缩放
 1.项目实践下面针对WebEx11项目,通过实际脚本展示如何自动化测试UI。 
 
-SignIn:               ;站点URL, 当前使用的浏览器类型等已经配置在全局变量文件中(sysconfig.ini)，模板文件自动处理 
+SignIn:               ;站点URL, 当前使用的浏览器类型等配置在全局变量文件中,脚本自动处理 
 
-OpenSiteWithBrowser() ;用指定类型浏览器打开站点首页
+OpenSiteWithBrowser()          ;用指定类型浏览器打开站点首页
 
-xy := WaitForPixelColor("0x4B8600", "100, 200, 500, 500") ;等待绿色Sign In 按钮出现 
+xy := WaitForPixelColor("0x4B8600", "100, 200, 500, 500")  ;等待绿色Sign In 按钮出现 
 
 Send, ^0 ; 按Ctrl+0 -重置浏览器内容缩放比例到100% 
 
