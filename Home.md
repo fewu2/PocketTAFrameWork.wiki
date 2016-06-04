@@ -85,33 +85,54 @@ SendEmailFromOutLook, DeleteEmail, DeleteAccount, GetEmailBody,GetEmailAttachmen
 3.3 脚本文件执行过程通过框架介绍，了解了Pocket TA Framework结构，下面介绍下执行TA Case的过程，分单脚本文件执行和批量脚本文件执行。 3.3.1 单脚本文件执行 开始执行脚本文件，系统会把脚本内容逐行加载到内存中，从上往下按顺序执行其中的命令，直到遇到Return，Exit，热键/热字串标签或脚本的底部，这是由AutoHotKey系统控制，脚本加载完毕首先执行scriptheader脚本中initialGlobalVars脚本片段，完成全局变量初始化，然后执行模板中DataPreparation脚本片段，加载模块用户自定义变量，接下来执行当前脚本文件注册过的所有Test Cases（位于当前模块下common目录下所有配置文件）, 这个过程是根据Case Level收集当前模块下所有注册的Test Cases，然后依次执行，如果注册Test Case （Label）名称不在当前脚本文件中，框架会忽略，如果Test Case有相互依赖关系，则存在依赖关系的Test Case 名称(Label名)需要用下划线(“_”)开始，框架在运行期会自动处理，如果被依赖的脚本失败则所有有依赖关系的Test Cases都不再执行。
 
 3.3.2 批量脚本执行 首先通过sysconfig.ini获取所有注册模块名称，然后遍历每个模块，加载每个模块下TestSute，依次执行Test Suite中注册的脚本文件，每个脚本文件会执行它所含有的注册的Test Cases，与脚本文件执行过程一样。当前模块Test Suite执行完毕，进入下个注册模块，直到所有注册模块都被执行。
-1.UI自动化相关技术 4.1元素定位Pocket TA framework主要采用如下4种元素定位方法。图像定位技术: 通过截图对当前可视化屏幕区域或指定区域进行匹配，找到返回截图所在屏幕左上角坐标位置。颜色定位技术: 通过像素颜色(RGB值)搜素指定区域，找到则返回第一个满足该色彩值像素点坐标。快捷键定位技术: 通过快捷键实现指定元素的定位，适合系统功能，浏览器组件定位，Web Form组件定位等。元素相对坐标定位技术: Web 2.0 通常采用DIV技术进行页面布局，为了保持页面在各个浏览器效果一致性，通常页面采用固定宽度(比如常见960 pixels)并且UI元素距离保持不变。Pocket TA Framework推荐使用图像定位和元素定位相结合的方式。我们把整个窗口看成坐标系，横轴自左向右为正，纵轴自上而下为正，反之为负，首先在当前页面找到一个参考图像，通过图像定位获取改图片的左上角坐标，通过屏幕尺子等测量工具测量出所要操作的元素与参考图片的距离，通过框架提供的命令可以完成鼠标的定位。
+## 4.UI自动化相关技术 
+### 4.1元素定位
+Pocket TA framework主要采用如下4种元素定位方法。图像定位技术: 通过截图对当前可视化屏幕区域或指定区域进行匹配，找到返回截图所在屏幕左上角坐标位置。颜色定位技术: 通过像素颜色(RGB值)搜素指定区域，找到则返回第一个满足该色彩值像素点坐标。快捷键定位技术: 通过快捷键实现指定元素的定位，适合系统功能，浏览器组件定位，Web Form组件定位等。元素相对坐标定位技术: Web 2.0 通常采用DIV技术进行页面布局，为了保持页面在各个浏览器效果一致性，通常页面采用固定宽度(比如常见960 pixels)并且UI元素距离保持不变。Pocket TA Framework推荐使用图像定位和元素定位相结合的方式。我们把整个窗口看成坐标系，横轴自左向右为正，纵轴自上而下为正，反之为负，首先在当前页面找到一个参考图像，通过图像定位获取改图片的左上角坐标，通过屏幕尺子等测量工具测量出所要操作的元素与参考图片的距离，通过框架提供的命令可以完成鼠标的定位。
 
-4.2操作元素关键字ClickElement,ClickImage,ClickDragMouse, MoveMouseToCoor, MoveMouseToImage, 覆盖常见鼠标操作，移动，单击，双击，拖拽。4.3判断结果可以通过指定图片是否出现完成结果页面验证，可以利用WaitForImage,WaitForImageVanish, WaitForPixelColor和WaitForPixelColorVanish命令。
+### 4.2操作元素关键字
+ClickElement,ClickImage,ClickDragMouse, MoveMouseToCoor, MoveMouseToImage, 覆盖常见鼠标操作，移动，单击，双击，拖拽。4.3判断结果可以通过指定图片是否出现完成结果页面验证，可以利用WaitForImage,WaitForImageVanish, WaitForPixelColor和WaitForPixelColorVanish命令。
 
-4.3判断结果可以通过指定图片是否出现完成结果页面验证，可以利用WaitForImage,WaitForImageVanish, WaitForPixelColor和WaitForPixelColorVanish命令。 对于文字验证，一种方式在文字所在区域通过拖拽把文字复制到粘贴板后进行文字比较，可以通过GetTextFromPage 方法; 另一种通过获取结果页面HTML，获取任意HTML标签内文本信息,然后进行比较，可以通过GetTextFromHtml方法。
+### 4.3判断结果
+可以通过指定图片是否出现完成结果页面验证，可以利用WaitForImage,WaitForImageVanish, WaitForPixelColor和WaitForPixelColorVanish命令。 对于文字验证，一种方式在文字所在区域通过拖拽把文字复制到粘贴板后进行文字比较，可以通过GetTextFromPage 方法; 另一种通过获取结果页面HTML，获取任意HTML标签内文本信息,然后进行比较，可以通过GetTextFromHtml方法。
 1.编写和Debug脚本 Pocket TA Framework 最大的亮点支持脚本即时调试运行，借助AutoHotKey实现一键脚本调试运行，Web脚本无需重复执行登录操作，即可实现所见即所得的效果，大大提高脚本调试，运行效率，而且调试成功的脚本无需任何语法转换就可以使用。借助Debug View工具可以观察Debug信息，非常方便。以下是Debug 脚本模板，通过按ALT+WIN+r (快捷键可随意定制)执行该脚本，ESC终止脚本运行。
 
-对于文字验证，一种方式在文字所在区域通过拖拽把文字复制到粘贴板后进行文字比较，可以通过GetTextFromPage 方法; 另一种通过获取结果页面HTML，获取任意HTML标签内文本信息,然后进行比较，可以通过GetTextFromHtml方法。5. 编写和Debug脚本Pocket TA Framework 最大的亮点支持脚本即时调试运行，借助AutoHotKey实现一键脚本调试运行，Web脚本无需重复执行登录操作，即可实现所见即所得的效果，大大提高脚本调试，运行效率，而且调试成功的脚本无需任何语法转换就可以使用。借助Debug View工具可以观察Debug信息，非常方便。以下是Debug 脚本模板，通过按ALT+WIN+r (快捷键可随意定制)执行该脚本，ESC终止脚本运行。
+对于文字验证，一种方式在文字所在区域通过拖拽把文字复制到粘贴板后进行文字比较，可以通过GetTextFromPage 方法; 另一种通过获取结果页面HTML，获取任意HTML标签内文本信息,然后进行比较，可以通过GetTextFromHtml方法。
+5.### 编写和Debug脚本Pocket 
+TA Framework 最大的亮点支持脚本即时调试运行，借助AutoHotKey实现一键脚本调试运行，Web脚本无需重复执行登录操作，即可实现所见即所得的效果，大大提高脚本调试，运行效率，而且调试成功的脚本无需任何语法转换就可以使用。借助Debug View工具可以观察Debug信息，非常方便。以下是Debug 脚本模板，通过按ALT+WIN+r (快捷键可随意定制)执行该脚本，ESC终止脚本运行。
 
 include ../../common/scriptheader.ahk
 
 ;----------------------------------Main Process---------------------------------------- 
+
 !#r::      ; 按ALT + WIN + r 运行此脚本 
+
 Gosub, DataPreparation 
+
 Gosub, TestCase1 ;设置需要Debug Case的label 名称 
+
 ExitApp 
+
 ;----------------------------------Load User Defined Veriables--------------------- 
+
 DataPreparation: appini := GetIniFile("demo.ini"); 加载用户自定义变量 
+
 appobj := getKVObjFromIni(appini) 
+
 return; 
+
 ----------------------------------Detail Cases------------------------------------------- 
+
 TestCase1: 
+
 ; TODO 
+
 return
+
 include ../../common/scriptfooter.ahk
 
-1.总结麻雀虽小，五脏六腑俱全，Pocket TA framework 相对目前自动化测试工具的优势在于
+
+6.### 总结
+麻雀虽小，五脏六腑俱全，Pocket TA framework 相对目前自动化测试工具的优势在于
 2.开发环境安装配置简单，体积小(<10M)；
 3.强大的快捷键支持一键调试，提高脚本调试运行效率；
 4.具有TA Case管理功能；
