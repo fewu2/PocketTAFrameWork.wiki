@@ -71,8 +71,7 @@ Portal 实现CSP过程遇到的问题有哪些？
 	 * 
 	 * @param  {string} htmltxt [get it via ajax call(load)]
 	 * @return {DOM}         [comment illegal inline js code]
-
-         * @author Feng Wu 
+	 * @author Feng Wu         
 	 */
 	 function handleCSPNonce(htmltxt) {
 		var ut = this,
