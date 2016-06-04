@@ -51,6 +51,7 @@ CCA Portal 实现CSP过程遇到的问题有哪些？
 ![注入恶意脚本](https://i.imgsafe.org/301bb5af49.png)
 3．	假如ajax加载页面被注入恶意脚本，程序能检测并阻止脚本执行
 ![ajax加载页面被注入恶意脚本]( https://i.imgsafe.org/301bbd9556.png)
+
 `/**
 	 * CSP (Content Security Policy) requirement
 	 * Comment on illegal inline js code to block inline js
