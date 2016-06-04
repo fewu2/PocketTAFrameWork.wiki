@@ -97,7 +97,7 @@ ClickElement,ClickImage,ClickDragMouse, MoveMouseToCoor, MoveMouseToImage, 覆�
 1.编写和Debug脚本 Pocket TA Framework 最大的亮点支持脚本即时调试运行，借助AutoHotKey实现一键脚本调试运行，Web脚本无需重复执行登录操作，即可实现所见即所得的效果，大大提高脚本调试，运行效率，而且调试成功的脚本无需任何语法转换就可以使用。借助Debug View工具可以观察Debug信息，非常方便。以下是Debug 脚本模板，通过按ALT+WIN+r (快捷键可随意定制)执行该脚本，ESC终止脚本运行。
 
 对于文字验证，一种方式在文字所在区域通过拖拽把文字复制到粘贴板后进行文字比较，可以通过GetTextFromPage 方法; 另一种通过获取结果页面HTML，获取任意HTML标签内文本信息,然后进行比较，可以通过GetTextFromHtml方法。
-5.### 编写和Debug脚本Pocket 
+### 5. 编写和Debug脚本Pocket 
 TA Framework 最大的亮点支持脚本即时调试运行，借助AutoHotKey实现一键脚本调试运行，Web脚本无需重复执行登录操作，即可实现所见即所得的效果，大大提高脚本调试，运行效率，而且调试成功的脚本无需任何语法转换就可以使用。借助Debug View工具可以观察Debug信息，非常方便。以下是Debug 脚本模板，通过按ALT+WIN+r (快捷键可随意定制)执行该脚本，ESC终止脚本运行。
 
 include ../../common/scriptheader.ahk
@@ -131,7 +131,8 @@ return
 include ../../common/scriptfooter.ahk
 
 
-6.### 总结
+### 6. 总结
+
 麻雀虽小，五脏六腑俱全，Pocket TA framework 相对目前自动化测试工具的优势在于
 2.开发环境安装配置简单，体积小(<10M)；
 3.强大的快捷键支持一键调试，提高脚本调试运行效率；
