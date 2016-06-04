@@ -22,17 +22,20 @@ CSP如何检测内联Javascript是否合法?
 如何在Portal消除内联JS?
 首先根据CSP 规则增加nonce定义，修改所有含有内联JS  JSP页面, 其次消除所有HTML JS事件 , 最后修改所有空链接实现。
 如下写法是不合法的
-1.	无nonce申明
+
+1.无nonce申明
 ```javascript
 <script type="text/javascript">
 …..
 </script>
 ```
-2.	HTML JS 事件
+
+2. HTML JS 事件
 ```javascript
 <input onclick=”javascript: alert(‘test’)”>
 ```
-3.	空链接实现
+
+3.空链接实现
 ```javascript
 <a  href=”javascript:;”> 
 <a href=”javascript:void(0)”>
@@ -40,9 +43,10 @@ CSP如何检测内联Javascript是否合法?
 
 Portal 实现CSP过程遇到的问题有哪些？
 主要问题
+
 1. 清理内联JS  
-     根据规范要求，所有HTML事件通过JS 来绑定 ，而不要使用**HTML事件属性**，
-     空链接要改成`<a href=”#”>`形式，为了避免页面刷新还需要阻止默认事件行为的触发。
+     根据规范要求，所有HTML事件通过JS 来绑定 ，而不要使用**HTML事件属性**，空链接要改成
+`<a href=”#”>`形式，为了避免页面刷新还需要阻止默认事件行为的触发。
 
 2.处理bypass CSP检测 
     Portal大部分页面加载通过ajax 方式jquery 的load方法实现，由于采用'unsafe-eval'规则，允许通过load执行HTML中javascript，
